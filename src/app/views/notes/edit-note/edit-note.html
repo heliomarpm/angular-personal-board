@@ -1,1 +1,41 @@
-<p>edit-note works!</p>
+<div class="edit-note-wrapper container has-blurred-white-bg">
+    <h2 class="is-bold">Edit Note</h2>
+
+	@if (!note) {
+		<p>Note not found</p>
+	}
+	@else {
+
+		<form #form="ngForm" (ngSubmit)="onFormSubmit(form)">
+			<div class="form-field">
+				<input class="textbox" [ngModel]="note.title" #titleField="ngModel" name="title" type="text" placeholder="Enter note title..." required minlength="3">
+
+				@if (titleField.invalid) {
+					@if (titleField.control.hasError('required')) {
+						<p style="display: flex; align-items: center">
+							<i class="material-icons-outlined error-icon">error</i>
+							Please enter a note title
+						</p>
+					}
+					@if (titleField.control.hasError('minlength')) {
+						<p style="display: flex; align-items: center">
+							<i class="material-icons-outlined error-icon">error</i>
+							Title must be at least 3 characters
+						</p>
+					}
+				}
+			</div>
+
+			<div class="form-field">
+				<textarea class="textarea" [ngModel]="note.content" name="content" placeholder="Enter note content..."></textarea>
+			</div>
+
+			<div class="btns-container">
+				<a routerLink="../" class="btn">Cancel</a>
+				<button type="button" class="btn" (click)="onDeleteClick()">Delete</button>
+
+				<button class="btn align-end">Save</button>
+			</div>
+		</form>
+	}
+</div>
