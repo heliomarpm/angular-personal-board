@@ -1,17 +1,17 @@
 .note-card {
-    cursor: pointer;
+	cursor: pointer;
 
-    background-color: rgba(black, 0.5);
-    color: rgba(white, 0.95);
-    border-radius: 4px;
-    padding: 25px;
+	background-color: rgba(black, 0.5);
+	color: rgba(white, 0.95);
+	border-radius: 4px;
+	padding: 25px;
 	margin: 10px 0;
-    transition: 0.1s;
+	transition: 0.1s;
 
-    &:hover {
-        background-color: rgba(black, 0.68);
-        backdrop-filter: blur(2px);
-    }
+	&:hover {
+		background-color: rgba(black, 0.68);
+		backdrop-filter: blur(2px);
+	}
 
 	.note-card-title {
 		font-size: 20px;
@@ -20,5 +20,7 @@
 
 	.note-card-content {
 		margin-top: 7px;
+		max-height: 100px;
+		overflow: auto;
 	}
 }
