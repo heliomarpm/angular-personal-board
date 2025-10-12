@@ -5,7 +5,7 @@ export const routes: Routes = [
 	{ path: "404", loadComponent: () => import("./views/page-not-found/page-not-found").then((c) => c.PageNotFound) },
 	{
 		path: "bookmarks",
-		// data: { tab: 1 },
+		data: { tab: 1 },
 		children: [
 			{ path: "", loadComponent: () => import("./views/bookmarks/bookmarks").then((c) => c.Bookmarks) },
 			{ path: "add", loadComponent: () => import("./views/bookmarks/add-bookmark/add-bookmark").then((c) => c.AddBookmark) },
@@ -18,7 +18,7 @@ export const routes: Routes = [
 	},
 	{
 		path: "todos",
-		// data: { tab: 2 },
+		data: { tab: 2 },
 		children: [
 			{ path: "", loadComponent: () => import("./views/todos/todos").then((c) => c.Todos) },
 			{ path: "add", loadComponent: () => import("./views/todos/add-todo/add-todo").then((c) => c.AddTodo) },
@@ -27,6 +27,7 @@ export const routes: Routes = [
 	},
 	{
 		path: "notes",
+		data: { tab: 3 },
 		children: [
 			{ path: "", loadComponent: () => import("./views/notes/notes").then((c) => c.Notes) },
 			{ path: "add", loadComponent: () => import("./views/notes/add-note/add-note").then((c) => c.AddNote) },

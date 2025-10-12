@@ -1,18 +1,28 @@
 <div class="container">
-  <header id="header">
-    <h1>
-      {{ dateTime() | date : 'HH:mm' }}<small>{{ dateTime() | date : ':ss' }}</small>
-    </h1>
-    <h2>{{ dateTime() | date : 'EEEE, d MMMM y' }}</h2>
-  </header>
+	<!-- <img [src]="bg" *ngFor="let bg of backgrounds.reverse()" class="bg-img" (load)="onBGImageLoad($event)" @bgAnim />
 
-  <main id="main">
-    <router-outlet />
-  </main>
+	<div class="btn change-bg-btn" (click)="changeBGImage()" *ngIf="!loadingBGImage" @fadeAnim>
+		<i class="material-icons">refresh</i>
+	</div> -->
 
-  <footer id="footer">
-    <app-tabs />
-  </footer>
+	<header id="header">
+		<div class="btn change-bg" (click)="changeBackground()">
+			<i class="material-icons">refresh</i>
+		</div>
+		<h1>
+			{{ dateTime() | date : 'HH:mm' }}<small>{{ dateTime() | date : ':ss' }}</small>
+		</h1>
+		<h2>{{ dateTime() | date : 'EEEE, d MMMM y' }}</h2>
+	</header>
 
-  <app-notification />
+	<main id="main">
+		<!-- [@routeAnim]="prepareRoute(outlet)"> -->
+		<router-outlet #outlet="outlet" />
+	</main>
+
+	<footer id="footer">
+		<app-tabs />
+	</footer>
+
+	<app-notification />
 </div>
